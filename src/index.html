@@ -1,0 +1,1767 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      type="image/x-icon"
+      href="assets/5e09141b-b826-4c33-bc7a-89f87f168f11-md.jpeg"
+    />
+
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+    />
+    <title>Sayflux</title>
+
+    <link rel="stylesheet" href="output.css" />
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+      integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+      6
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css"
+    />
+    <style>
+      button {
+        cursor: pointer;
+        transition:
+          transform 0.2s ease,
+          filter 0.2s ease,
+          opacity 0.2s ease;
+      }
+
+      button:hover {
+        filter: brightness(1.06);
+        transform: translateY(-1px);
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+    </style>
+  </head>
+  <body>
+    <header
+      class="w-full relative peer z-20 border-b border-white/10 bg-[#060d1c] backdrop-blur-xl shadow-2xs sticky top-0"
+    >
+      <nav
+        class="max-w-7xl mx-auto px-4 md:px-6 py-4 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
+      >
+        <div class="flex flex-row gap-[10px]">
+          <button
+            class="px-2 py-1 border rounded-xl bg-gradient-to-br from-purple-500 to-pink-500"
+          >
+            <i class="fa-solid fa-arrow-trend-up"></i>
+          </button>
+          <h1
+            class="text-2xl bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent"
+            1
+          >
+            Say_flux
+          </h1>
+        </div>
+        <ul class="flex flex-wrap items-center justify-center gap-4 md:gap-[25px]">
+          <li
+            id="nav-home"
+            class="text-white cursor-pointer transition-all hover:scale-109 duration-300 ease-in-out tabs"
+          >
+            <i class="fa-solid fa-house"></i>Home
+          </li>
+          <li
+            id="nav-trade"
+            class="text-gray-400 hover:text-white cursor-pointer transition-all hover:scale-109 duration-300 ease-in-out tabs"
+          >
+            <i class="fa-solid fa-arrow-trend-up"></i>Trade
+          </li>
+          <li
+            id="nav-portfolio"
+            class="text-gray-400 hover:text-white cursor-pointer transition-all hover:scale-109 duration-300 ease-in-out tabs"
+          >
+            <i class="fa-duotone fa-solid fa-wallet"></i>Portfolio
+          </li>
+          <li
+            id="nav-markets"
+            class="inline-flex items-center gap-2 text-gray-400 hover:text-white cursor-pointer transition-all duration-300 ease-in-out tabs"
+          >
+            <i class="fa-solid fa-chart-column"></i>
+            Markets
+          </li>
+        </ul>
+        <div class="relative flex w-full md:w-auto flex-col sm:flex-row gap-3 sm:gap-4 md:gap-[40px] text-white">
+          <button
+            id="openSignInModal"
+            class="w-full sm:w-auto px-4 py-2 border border-[#010729] bg-[#0e172b] rounded-xl font-medium hover:bg-white/20 transition-all"
+          >
+            Sign In
+          </button>
+          <button
+            id="openWalletModal"
+            class="w-full sm:w-auto px-6 py-3 border border-[#010729] rounded-2xl font-medium bg-gradient-to-r from-purple-600 to-pink-600 hover:to-pink-700 transition-all"
+          >
+            Connect Wallet
+          </button>
+          <div
+            id="walletPanel"
+            class="hidden absolute right-0 top-full z-40 mt-2 w-full sm:w-[360px] rounded-2xl border border-[#2a3557] bg-gradient-to-b from-[#0f1d44] to-[#0a1433] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.45)]"
+          >
+            <p class="text-sm text-[#95a0bd]">Connected Wallet</p>
+            <p id="connectedWalletName" class="mt-1 text-lg text-white">-</p>
+            <p id="connectedWalletAddress" class="mt-2 break-all text-sm text-[#8a96b6]">-</p>
+            <hr class="my-3 border-[#2a3557]" />
+            <button
+              id="disconnectWalletBtn"
+              type="button"
+              class="w-full rounded-xl bg-[#311f46] px-3 py-2 text-left text-lg text-[#ff5c66] hover:bg-[#3e2957] transition-colors"
+            >
+              Disconnect Wallet
+            </button>
+          </div>
+        </div>
+      </nav>
+    </header>
+    <section id="homeView" class="relative w-full overflow-hidden bg-[#020617]">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#010b2b] via-[#030f33] to-[#03133d]"></div>
+      <div class="absolute -top-20 left-1/3 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl"></div>
+      <div class="absolute top-56 right-20 h-72 w-72 rounded-full bg-pink-500/15 blur-3xl"></div>
+
+      <div class="mx-auto max-w-6xl px-4 py-16 md:py-24 text-center">
+        <div class="inline-flex items-center gap-2 rounded-full border border-purple-500/35 bg-gradient-to-r from-purple-500/20 to-pink-500/10 px-5 py-2 text-sm text-[#c79af9]">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Next-Generation Crypto Trading Platform</span>
+        </div>
+
+        <h1 class="mt-8 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-300 bg-clip-text text-4xl font-medium text-transparent md:text-6xl">
+          Trade Crypto
+        </h1>
+        <h2 class="mt-2 text-4xl text-white md:text-6xl">with Confidence</h2>
+
+        <p class="mx-auto mt-8 max-w-2xl text-sm text-[#9db0cb] md:text-lg">
+          Experience the future of cryptocurrency trading with say_flux. Advanced tools, real-time data, and secure
+          multi-wallet support - all in one beautiful platform.
+        </p>
+
+        <div class="mt-10 flex flex-col items-stretch justify-center gap-4 sm:flex-row sm:items-center">
+          <button
+            id="homeGetStartedBtn"
+            class="w-full rounded-2xl bg-gradient-to-r from-[#8627ff] to-[#f10084] px-10 py-4 text-base text-white shadow-[0_8px_28px_rgba(148,45,255,0.45)] transition-all hover:scale-105 sm:w-auto"
+          >
+            Get Started <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+          <button
+            id="homeLearnMoreBtn"
+            class="w-full rounded-2xl border border-white/10 bg-[#1e2b4a] px-10 py-4 text-base text-white transition-colors hover:bg-[#273558] sm:w-auto"
+          >
+            Learn More
+          </button>
+        </div>
+
+        <div class="mt-16 flex flex-wrap items-center justify-center gap-4">
+          <span class="rounded-2xl border border-white/10 bg-[#172443] px-6 py-3 text-white"><i class="fa-solid fa-circle text-orange-300 mr-2"></i>BTC</span>
+          <span class="rounded-2xl border border-white/10 bg-[#172443] px-6 py-3 text-white"><i class="fa-solid fa-gem text-cyan-300 mr-2"></i>ETH</span>
+          <span class="rounded-2xl border border-white/10 bg-[#172443] px-6 py-3 text-white"><i class="fa-regular fa-circle-dot text-purple-300 mr-2"></i>SOL</span>
+          <span class="rounded-2xl border border-white/10 bg-[#172443] px-6 py-3 text-white"><i class="fa-solid fa-diamond text-orange-400 mr-2"></i>BNB</span>
+          <span class="rounded-2xl border border-white/10 bg-[#172443] px-6 py-3 text-white"><i class="fa-solid fa-diamond text-blue-400 mr-2"></i>ADA</span>
+          <span class="rounded-2xl border border-white/10 bg-[#172443] px-6 py-3 text-white"><i class="fa-solid fa-caret-up text-pink-400 mr-2"></i>AVAX</span>
+        </div>
+
+        <h3 class="mt-20 text-4xl text-white md:text-6xl">
+          Everything You Need to <span class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Trade Smart</span>
+        </h3>
+        <p class="mt-4 text-sm md:text-lg text-[#9db0cb]">Powerful features designed for both beginners and professional traders</p>
+
+        <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4 text-left">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-8">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#8627ff] to-[#ac3bff] text-2xl text-black"><i class="fa-solid fa-bolt"></i></div>
+            <h4 class="text-base text-white">Lightning Fast Trading</h4>
+            <p class="mt-3 text-sm text-[#9aa9c4]">Execute trades in milliseconds with our optimized trading engine</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-8">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#f10084] to-[#ff3f98] text-2xl text-black"><i class="fa-regular fa-shield"></i></div>
+            <h4 class="text-base text-white">Bank-Level Security</h4>
+            <p class="mt-3 text-sm text-[#9aa9c4]">Your assets are protected with industry-leading security protocols</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-8">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#2563eb] to-[#3b82f6] text-2xl text-black"><i class="fa-regular fa-wallet"></i></div>
+            <h4 class="text-base text-white">Multi-Wallet Support</h4>
+            <p class="mt-3 text-sm text-[#9aa9c4]">Connect with Phantom, MetaMask, Coinbase Wallet, and WalletConnect</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-8">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#10b981] to-[#06b6d4] text-2xl text-black"><i class="fa-solid fa-globe"></i></div>
+            <h4 class="text-base text-white">Global Access</h4>
+            <p class="mt-3 text-sm text-[#9aa9c4]">Trade from anywhere, anytime with our responsive platform</p>
+          </article>
+        </div>
+
+        <div class="mt-16 rounded-3xl border border-purple-500/25 bg-gradient-to-r from-[#2a154f]/95 to-[#2a1038]/95 p-10">
+          <div class="grid grid-cols-1 gap-8 md:grid-cols-3 text-center">
+            <div>
+              <p class="text-4xl bg-gradient-to-r from-pink-400 to-purple-300 bg-clip-text text-transparent">$2.18T</p>
+              <p class="mt-2 text-sm text-[#9aa9c4]">Total Market Cap</p>
+            </div>
+            <div>
+              <p class="text-4xl bg-gradient-to-r from-purple-300 to-blue-300 bg-clip-text text-transparent">$89.5B</p>
+              <p class="mt-2 text-sm text-[#9aa9c4]">24h Trading Volume</p>
+            </div>
+            <div>
+              <p class="text-4xl bg-gradient-to-r from-cyan-300 to-emerald-300 bg-clip-text text-transparent">12+</p>
+              <p class="mt-2 text-sm text-[#9aa9c4]">Supported Assets</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-20 grid grid-cols-1 items-start gap-10 lg:grid-cols-2 text-left">
+          <div>
+            <h3 class="text-4xl text-white md:text-6xl">
+              Why Traders Choose
+              <span class="block bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">say_flux</span>
+            </h3>
+            <p class="mt-6 text-sm md:text-lg text-[#9db0cb]">
+              Join thousands of traders who trust say_flux for their cryptocurrency trading needs. Our platform combines
+              cutting-edge technology with user-friendly design.
+            </p>
+            <ul class="mt-8 space-y-4 text-sm md:text-lg text-white">
+              <li><i class="fa-regular fa-circle-check mr-3 text-emerald-400"></i>Real-time market data and analytics</li>
+              <li><i class="fa-regular fa-circle-check mr-3 text-emerald-400"></i>Advanced order types (Market & Limit)</li>
+              <li><i class="fa-regular fa-circle-check mr-3 text-emerald-400"></i>Comprehensive portfolio tracking</li>
+              <li><i class="fa-regular fa-circle-check mr-3 text-emerald-400"></i>12+ major cryptocurrencies</li>
+              <li><i class="fa-regular fa-circle-check mr-3 text-emerald-400"></i>Live order book and trade history</li>
+              <li><i class="fa-regular fa-circle-check mr-3 text-emerald-400"></i>Mobile-optimized interface</li>
+            </ul>
+          </div>
+
+          <div class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="space-y-4">
+              <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 flex items-center justify-between">
+                <p class="text-white text-base">BTC/USDT<br /><span class="text-sm text-[#9aa9c4]">Bitcoin</span></p>
+                <p class="text-right text-white text-base">$65,000<br /><span class="text-emerald-400">+3.8%</span></p>
+              </div>
+              <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 flex items-center justify-between">
+                <p class="text-white text-base">ETH/USDT<br /><span class="text-sm text-[#9aa9c4]">Ethereum</span></p>
+                <p class="text-right text-white text-base">$3,600<br /><span class="text-emerald-400">+5.2%</span></p>
+              </div>
+              <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 flex items-center justify-between">
+                <p class="text-white text-base">SOL/USDT<br /><span class="text-sm text-[#9aa9c4]">Solana</span></p>
+                <p class="text-right text-white text-base">$186<br /><span class="text-emerald-400">+7.1%</span></p>
+              </div>
+              <div class="rounded-2xl border border-purple-500/30 bg-gradient-to-r from-[#2a1d4f] to-[#2a133a] px-5 py-4">
+                <p class="text-[#9aa9c4] text-base">Total Portfolio Value</p>
+                <p class="mt-2 text-3xl text-white">$125,430</p>
+                <p class="mt-1 text-base text-emerald-400">+$8,240 (6.8%)</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-20 rounded-3xl border border-purple-500/25 bg-gradient-to-r from-[#34195d]/95 to-[#3a1236]/95 p-12 text-center">
+          <h3 class="text-4xl text-white md:text-6xl">Ready to Start Trading?</h3>
+          <p class="mx-auto mt-6 max-w-3xl text-sm md:text-lg text-[#9aa9c4]">
+            Join say_flux today and experience the future of cryptocurrency trading. Sign up in seconds and start trading
+            with confidence.
+          </p>
+          <button
+            id="homeStartNowBtn"
+            class="mt-8 rounded-2xl bg-gradient-to-r from-[#8627ff] to-[#f10084] px-10 py-4 text-base text-white shadow-[0_8px_28px_rgba(148,45,255,0.45)] transition-all hover:scale-105"
+          >
+            Get Started Now <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="dashboardView" class="hidden relative w-full overflow-hidden bg-[#020617]">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#010b2b] via-[#030f33] to-[#03133d]"></div>
+      <div class="absolute -top-20 left-1/3 h-72 w-72 rounded-full bg-purple-500/20 blur-3xl"></div>
+      <div class="absolute top-56 right-20 h-72 w-72 rounded-full bg-pink-500/15 blur-3xl"></div>
+      <div class="mx-auto max-w-7xl px-4 py-14 md:px-6 md:py-18">
+        <div class="inline-flex items-center gap-2 rounded-full border border-purple-500/35 bg-gradient-to-r from-purple-500/20 to-pink-500/10 px-5 py-2 text-sm text-[#c79af9]">
+          <i class="fa-solid fa-sparkles"></i>
+          <span>Welcome To Your Dashboard</span>
+        </div>
+        <div class="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p id="dashboardWelcomeText" class="mt-6 text-sm text-[#9bb0cf]">Welcome back, Trader</p>
+            <h2 class="mt-2 text-4xl md:text-6xl text-white">
+              Your <span class="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-300 bg-clip-text text-transparent">Trading Dashboard</span>
+            </h2>
+            <p class="mt-4 max-w-2xl text-sm md:text-lg text-[#9db0cb]">
+              Monitor portfolio performance, track market movement, and manage your active positions.
+            </p>
+          </div>
+          <button
+            id="dashboardTradeNowBtn"
+            class="rounded-2xl bg-gradient-to-r from-[#8627ff] to-[#f10084] px-8 py-4 text-base text-white shadow-[0_8px_28px_rgba(148,45,255,0.45)] hover:scale-105"
+          >
+            Trade Now <i class="fa-solid fa-arrow-right ml-1"></i>
+          </button>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-sm text-[#9aa9c4]">Portfolio Value</p>
+            <p class="mt-3 text-4xl text-white">$127,430</p>
+            <p class="mt-2 text-base text-emerald-400">+6.8% (24h)</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-sm text-[#9aa9c4]">Open Positions</p>
+            <p class="mt-3 text-4xl text-white">12</p>
+            <p class="mt-2 text-base text-[#9aa9c4]">Across 8 assets</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <p class="text-sm text-[#9aa9c4]">Available Balance</p>
+            <p class="mt-3 text-4xl text-white">$10,000</p>
+            <p class="mt-2 text-base text-[#9aa9c4]">Ready to trade</p>
+          </article>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <h3 class="text-lg text-white">Top Movers</h3>
+            <div class="mt-5 space-y-4">
+              <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 flex items-center justify-between">
+                <p class="text-white">BTC/USDT</p>
+                <p class="text-emerald-400">+3.8%</p>
+              </div>
+              <div class="rounded-2xl border border-emerald-500/30 bg-emerald-500/10 px-5 py-4 flex items-center justify-between">
+                <p class="text-white">SOL/USDT</p>
+                <p class="text-emerald-400">+5.2%</p>
+              </div>
+              <div class="rounded-2xl border border-red-500/30 bg-red-500/10 px-5 py-4 flex items-center justify-between">
+                <p class="text-white">ETH/USDT</p>
+                <p class="text-red-400">-2.1%</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <h3 class="text-lg text-white">Quick Actions</h3>
+            <div class="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button id="dashboardOpenMarketsBtn" class="rounded-2xl border border-white/10 bg-[#273558] px-5 py-4 text-left text-white hover:bg-[#304166]">
+                <i class="fa-solid fa-chart-column mr-2 text-[#d084ff]"></i>Open Markets
+              </button>
+              <button id="dashboardPortfolioBtn" class="rounded-2xl border border-white/10 bg-[#273558] px-5 py-4 text-left text-white hover:bg-[#304166]">
+                <i class="fa-regular fa-wallet mr-2 text-[#56d6ff]"></i>View Portfolio
+              </button>
+              <button id="dashboardDepositBtn" class="rounded-2xl border border-white/10 bg-[#273558] px-5 py-4 text-left text-white hover:bg-[#304166]">
+                <i class="fa-solid fa-arrow-down mr-2 text-emerald-400"></i>Deposit Funds
+              </button>
+              <button id="dashboardWithdrawBtn" class="rounded-2xl border border-white/10 bg-[#273558] px-5 py-4 text-left text-white hover:bg-[#304166]">
+                <i class="fa-solid fa-arrow-up mr-2 text-orange-400"></i>Withdraw
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="portfolioView" class="hidden relative w-full overflow-hidden bg-[#020617]">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#010b2b] via-[#030f33] to-[#03133d]"></div>
+      <div class="mx-auto max-w-7xl px-4 py-16 md:py-20">
+        <div class="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-5 py-2 text-sm text-emerald-300">
+          <i class="fa-regular fa-folder-open"></i>
+          <span>Your Crypto Portfolio</span>
+        </div>
+
+        <h2 class="mt-7 text-4xl md:text-6xl text-[#19e4c5]">Manage Your Assets</h2>
+        <p class="mt-5 max-w-3xl text-sm md:text-lg text-[#9db0cb]">
+          Track your investments, monitor performance, and make informed decisions with comprehensive portfolio analytics.
+        </p>
+
+        <div class="mt-10 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+          <button
+            id="portfolioViewFullBtn"
+            class="w-full sm:w-auto rounded-2xl bg-gradient-to-r from-[#08b989] to-[#0ea78d] px-8 py-4 text-base text-white shadow-[0_8px_28px_rgba(16,185,129,0.35)] transition-all hover:scale-105"
+          >
+            View Full Portfolio
+          </button>
+          <button
+            id="portfolioStartTradingBtn"
+            class="w-full sm:w-auto rounded-2xl border border-white/10 bg-[#273558] px-8 py-4 text-base text-white transition-colors hover:bg-[#304166]"
+          >
+            Start Trading
+          </button>
+        </div>
+
+        <div class="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#0ac994] to-[#0ea5a3] text-2xl text-white">
+              <i class="fa-regular fa-chart-pie"></i>
+            </div>
+            <h3 class="text-lg text-white">Asset Distribution</h3>
+            <p class="mt-2 text-sm text-[#9aa9c4]">Visualize your portfolio allocation</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#14b8a6] to-[#0ea5a3] text-2xl text-white">
+              <i class="fa-solid fa-arrow-trend-up"></i>
+            </div>
+            <h3 class="text-lg text-white">Performance Tracking</h3>
+            <p class="mt-2 text-sm text-[#9aa9c4]">Monitor your gains and losses</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6">
+            <div class="mb-5 inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-r from-[#06b6d4] to-[#0ea5e9] text-2xl text-white">
+              <i class="fa-regular fa-shield"></i>
+            </div>
+            <h3 class="text-lg text-white">Secure Holdings</h3>
+            <p class="mt-2 text-sm text-[#9aa9c4]">Your assets are safely managed</p>
+          </article>
+        </div>
+
+        <div class="mt-10 rounded-3xl border border-purple-500/25 bg-gradient-to-r from-[#2a154f]/95 to-[#2a1038]/95 p-8 md:p-10 flex items-start justify-between">
+          <div>
+            <p class="text-base text-[#9aa9c4]">Total Portfolio Value</p>
+            <p class="mt-3 text-4xl md:text-6xl text-white">$27,647</p>
+            <p class="mt-4 text-lg text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-2"></i>+1.53% (24h)</p>
+          </div>
+          <div class="hidden md:inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-purple-300 text-3xl">
+            <i class="fa-regular fa-wallet"></i>
+          </div>
+        </div>
+
+        <div class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-lg text-white"><i class="fa-regular fa-clock-rotate-left text-purple-400 mr-2"></i>Portfolio Distribution</h3>
+            <div class="mx-auto mt-10 h-64 w-64 rounded-full border-4 border-white/5" style="background: conic-gradient(#9b5cf4 0 35.3%, #e24ca7 35.3% 65.2%, #3b82f6 65.2% 82.3%, #f59e0b 82.3% 92.7%, #6478d1 92.7% 96.2%, #f59e0b 96.2% 100%);">
+              <div class="m-10 h-44 w-44 rounded-full bg-[#172443] border border-white/10"></div>
+            </div>
+            <div class="mt-8 grid grid-cols-2 gap-4 text-sm text-[#9aa9c4]">
+              <p><i class="fa-solid fa-circle text-[#9b5cf4] mr-2"></i>BTC <span class="float-right text-white">35.3%</span></p>
+              <p><i class="fa-solid fa-circle text-[#e24ca7] mr-2"></i>ETH <span class="float-right text-white">29.9%</span></p>
+              <p><i class="fa-solid fa-circle text-[#f59e0b] mr-2"></i>SOL <span class="float-right text-white">10.4%</span></p>
+              <p><i class="fa-solid fa-circle text-[#3b82f6] mr-2"></i>BNB <span class="float-right text-white">17.1%</span></p>
+              <p><i class="fa-solid fa-circle text-[#6478d1] mr-2"></i>ADA <span class="float-right text-white">3.5%</span></p>
+              <p><i class="fa-solid fa-circle text-[#f59e0b] mr-2"></i>AVAX <span class="float-right text-white">3.8%</span></p>
+            </div>
+          </article>
+
+          <article id="portfolioHoldingsCard" class="rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+            <h3 class="text-lg text-white">Holdings</h3>
+            <div class="mt-6 max-h-[480px] overflow-y-auto pr-2 space-y-4">
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-start justify-between">
+                  <p class="text-white text-base"><i class="fa-solid fa-circle text-orange-300 mr-3"></i>BTC<br><span class="text-sm text-[#9aa9c4] ml-7">Bitcoin</span></p>
+                  <p class="text-right text-white text-base">$9,750<br><span class="text-sm text-[#9aa9c4]">0.15 BTC</span></p>
+                </div>
+                <hr class="my-3 border-white/10">
+                <p class="text-sm text-[#9aa9c4]">24h Change <span class="float-right text-emerald-400">+3.8%</span></p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-start justify-between">
+                  <p class="text-white text-base"><i class="fa-solid fa-gem text-cyan-300 mr-3"></i>ETH<br><span class="text-sm text-[#9aa9c4] ml-7">Ethereum</span></p>
+                  <p class="text-right text-white text-base">$8,280<br><span class="text-sm text-[#9aa9c4]">2.3 ETH</span></p>
+                </div>
+                <hr class="my-3 border-white/10">
+                <p class="text-sm text-[#9aa9c4]">24h Change <span class="float-right text-red-400">-2.1%</span></p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-start justify-between">
+                  <p class="text-white text-base"><i class="fa-regular fa-circle-dot text-purple-300 mr-3"></i>SOL<br><span class="text-sm text-[#9aa9c4] ml-7">Solana</span></p>
+                  <p class="text-right text-white text-base">$2,883<br><span class="text-sm text-[#9aa9c4]">15.5 SOL</span></p>
+                </div>
+                <hr class="my-3 border-white/10">
+                <p class="text-sm text-[#9aa9c4]">24h Change <span class="float-right text-emerald-400">+5.2%</span></p>
+              </div>
+              <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+                <div class="flex items-start justify-between">
+                  <p class="text-white text-base"><i class="fa-solid fa-diamond text-orange-400 mr-3"></i>BNB<br><span class="text-sm text-[#9aa9c4] ml-7">BNB</span></p>
+                  <p class="text-right text-white text-base">$3,150<br><span class="text-sm text-[#9aa9c4]">5.4 BNB</span></p>
+                </div>
+                <hr class="my-3 border-white/10">
+                <p class="text-sm text-[#9aa9c4]">24h Change <span class="float-right text-emerald-400">+1.3%</span></p>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <article class="mt-6 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <h3 class="text-lg text-white"><i class="fa-solid fa-clock-rotate-left text-purple-400 mr-2"></i>Transaction History</h3>
+          <div class="mt-6 space-y-4">
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="flex items-start justify-between">
+                <p class="text-base text-white"><span class="text-emerald-400 mr-2">Buy</span>BTC<br><span class="text-sm text-[#9aa9c4]"><i class="fa-regular fa-clock mr-1"></i>1h ago</span></p>
+                <p class="text-right text-base text-white">$3,250<br><span class="text-sm text-[#9aa9c4]">0.05 BTC</span></p>
+              </div>
+              <hr class="my-3 border-white/10">
+              <p class="text-sm text-[#9aa9c4]">Price: $65,000 <span class="float-right rounded-lg bg-emerald-500/15 px-3 py-1 text-emerald-400">Completed</span></p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="flex items-start justify-between">
+                <p class="text-base text-white"><span class="text-red-400 mr-2">Sell</span>ETH<br><span class="text-sm text-[#9aa9c4]"><i class="fa-regular fa-clock mr-1"></i>2h ago</span></p>
+                <p class="text-right text-base text-white">$1,800<br><span class="text-sm text-[#9aa9c4]">0.5 ETH</span></p>
+              </div>
+              <hr class="my-3 border-white/10">
+              <p class="text-sm text-[#9aa9c4]">Price: $3,600 <span class="float-right rounded-lg bg-emerald-500/15 px-3 py-1 text-emerald-400">Completed</span></p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="flex items-start justify-between">
+                <p class="text-base text-white"><span class="text-emerald-400 mr-2">Buy</span>SOL<br><span class="text-sm text-[#9aa9c4]"><i class="fa-regular fa-clock mr-1"></i>3h ago</span></p>
+                <p class="text-right text-base text-white">$1,860<br><span class="text-sm text-[#9aa9c4]">10 SOL</span></p>
+              </div>
+              <hr class="my-3 border-white/10">
+              <p class="text-sm text-[#9aa9c4]">Price: $186 <span class="float-right rounded-lg bg-emerald-500/15 px-3 py-1 text-emerald-400">Completed</span></p>
+            </div>
+            <div class="rounded-2xl border border-white/10 bg-white/5 p-4">
+              <div class="flex items-start justify-between">
+                <p class="text-base text-white"><span class="text-emerald-400 mr-2">Buy</span>AVAX<br><span class="text-sm text-[#9aa9c4]"><i class="fa-regular fa-clock mr-1"></i>4h ago</span></p>
+                <p class="text-right text-base text-white">$630<br><span class="text-sm text-[#9aa9c4]">15 AVAX</span></p>
+              </div>
+              <hr class="my-3 border-white/10">
+              <p class="text-sm text-[#9aa9c4]">Price: $42 <span class="float-right rounded-lg bg-yellow-500/15 px-3 py-1 text-yellow-400">Pending</span></p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- hero section -->
+    <section id="tradeView" class="relative overflow-hiddden w-full">
+      <div class="relative overflow-hidden min-h-screen">
+        <!-- Animated Background -->
+        <div class="absolute inset-0 -z-10 bg-[#020617]">
+          <div
+            class="absolute inset-0 bg-gradient-to-br from-purple-900/20 via-pink-900/20 to-blue-900/20"
+          ></div>
+
+          <!-- Purple blob -->
+          <div
+            class="blob-purple absolute top-0 left-1/4 w-96 h-96 bg-purple-500/30 rounded-full blur-3xl"
+          ></div>
+
+          <!-- Pink blob -->
+          <div
+            class="blob-pink absolute bottom-0 right-1/4 w-96 h-96 bg-pink-500/30 rounded-full blur-3xl"
+          ></div>
+
+          <!-- Blue rotating blob -->
+          <div
+            class="blob-blue absolute top-1/2 left-1/2 w-96 h-96 bg-blue-500/20 rounded-full blur-3xl"
+          ></div>
+        </div>
+
+        <!-- Content -->
+        <div
+          class="container mx-auto px-4 py-20 md:py-32 text-center max-w-4xl"
+        >
+          <div
+            class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-purple-500/10 to-pink-500/10 border border-purple-500/20 backdrop-blur-sm mb-8"
+            style="opacity: 1; transform: none"
+          >
+            <p
+              class="text-purple-300 text-sm"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+            >
+              <i class="fa-solid fa-sparkles"></i> Welcome to the Future of Trading
+            </p>
+          </div>
+          <div class="m-auto">
+            <h1
+              class="bg-gradient-to-r from-purple-400 via-pink-400 to-blue-300 bg-clip-text text-transparent text-5xl md:text-7xl py-3"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+            >
+              Trade Crypto
+            </h1>
+            <h1
+              class="text-5xl md:text-7xl text-white"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+            >
+              With Confidence
+            </h1>
+          </div>
+          <p
+            class="text-[#99a194] text-base md:text-xl m-6 md:m-10 max-w-2xl mx-auto"
+            data-aos="fade-up"
+            data-aos-duration="1000"
+            data-aos-delay="100"
+            data-aos-easing="ease-in-out"
+          >
+            Experience seamless cryptocurrency trading with advanced charts,
+            real-time market data, and lightning-fast execution.
+          </p>
+          <div
+            class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 animate-fade-up animate-delay-600"
+            data-aos="fade-up"
+            data-aos-duration="1000"
+            data-aos-delay="100"
+            data-aos-easing="ease-in-out"
+          >
+            <button
+              id="startTradingBtn"
+              class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 transition-all shadow-lg shadow-purple-500/50 hover:shadow-xl hover:shadow-purple-500/70 hover:scale-105"
+            >
+              Start Trading Now
+            </button>
+            <button
+              id="exploreMarketsBtn"
+              class="w-full sm:w-auto px-8 py-4 rounded-xl bg-white/10 text-white hover:bg-white/20 transition-all backdrop-blur-sm border border-white/10"
+            >
+              Explore Markets
+            </button>
+          </div>
+          <div
+            class="grid grid-cols-1 md:grid-cols-3 gap-6 m-10"
+            style="opacity: 1"
+          >
+            <div
+              class="p-7 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm m-1"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+            >
+              <h3 class="text-white text-lg">lightning Fast</h3>
+              <p class="text-sm text-gray-400">
+                Execute trades instantly with our optimized trading engine
+              </p>
+            </div>
+            <div
+              class="p-8 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm m-1"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+              data-aos="fade-up"
+            >
+              <h3 class="text-white text-lg">Secure & Safe</h3>
+              <p class="text-sm text-gray-400">
+                Your assets are protected with industry-leading security
+              </p>
+            </div>
+            <div
+              class="p-7 rounded-2xl bg-white/5 border border-white/10 backdrop-blur-sm m-1"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+              data-aos="fade-up"
+            >
+              <h3 class="text-white text-lg">Advanced Tools</h3>
+              <p class="text-sm text-gray-400 mb-2">
+                Professional-grade charts and analytics at your fingertips
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- next section -->
+
+      <div id="marketsSection" class="bg-[#020617] pt-10">
+        <div class="w-full relative px-6">
+          <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_360px] gap-6 items-start">
+            <div class="min-w-0 space-y-9">
+              <!-- crypto card section -->
+              <div class="w-full grid grid-cols-1 md:grid-cols-3 xl:grid-cols-4 gap-4">
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-orange-500/20 bg-orange-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="BTC" data-name="Bitcoin" data-price="65000" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">BTC</h3>
+                  <p class="text-gray-400 text-sm mb-2">Bitcoin</p>
+                  <p class="text-xl text-white">$65,000</p>
+                  <small class="text-green-400 text-sm mt-1">+3.80%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-blue-500/20 bg-blue-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="ETH" data-name="Ethereum" data-price="3600.42" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">ETH</h3>
+                  <p class="text-gray-400 text-sm mb-2">Ethereum</p>
+                  <p class="text-xl text-white">$3,600.42</p>
+                  <small class="text-red-400 text-sm mt-1">-2.10%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-purple-500/20 bg-purple-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="SOL" data-name="Solana" data-price="186.24" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">SOL</h3>
+                  <p class="text-gray-400 text-sm mb-2">Solana</p>
+                  <p class="text-xl text-white">$186.24</p>
+                  <small class="text-green-400 text-sm mt-1">+5.20%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-yellow-500/20 bg-yellow-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="BNB" data-name="BNB" data-price="590.35" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">BNB</h3>
+                  <p class="text-gray-400 text-sm mb-2">BNB</p>
+                  <p class="text-xl text-white">$590.35</p>
+                  <small class="text-green-400 text-sm mt-1">+1.50%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-cyan-500/20 bg-cyan-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="ADA" data-name="Cardano" data-price="0.8" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">ADA</h3>
+                  <p class="text-gray-400 text-sm mb-2">Cardano</p>
+                  <p class="text-xl text-white">$0.80</p>
+                  <small class="text-green-400 text-sm mt-1">+1.50%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-red-500/20 bg-red-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="AVAX" data-name="Avalanche" data-price="42.1" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">AVAX</h3>
+                  <p class="text-gray-400 text-sm mb-2">Avalanche</p>
+                  <p class="text-xl text-white">$42.10</p>
+                  <small class="text-red-400 text-sm mt-1">-0.80%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-pink-500/20 bg-pink-500/10 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="DOT" data-name="Polkadot" data-price="9.2" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">DOT</h3>
+                  <p class="text-gray-400 text-sm mb-2">Polkadot</p>
+                  <p class="text-xl text-white">$9.20</p>
+                  <small class="text-green-400 text-sm mt-1">+2.30%</small>
+                </div>
+                <div class="coin-card cursor-pointer p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:scale-110 transition-transform duration-400" data-symbol="MATIC" data-name="Polygon" data-price="1.15" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <h3 class="text-2xl text-white mt-2">MATIC</h3>
+                  <p class="text-gray-400 text-sm mb-2">Polygon</p>
+                  <p class="text-xl text-white">$1.15</p>
+                  <small class="text-red-400 text-sm mt-1">-1.20%</small>
+                </div>
+              </div>
+
+              <div class="w-full p-6 rounded-2xl border border-[#2a3557] bg-slate-900" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                <div class="mb-5 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+                  <div>
+                    <p id="chart-asset-label" class="text-slate-400 text-sm">Bitcoin Price</p>
+                    <div class="flex items-center gap-3">
+                  <h2 id="chart-price" class="text-3xl md:text-5xl font-semibold text-white">$65,000</h2>
+                      <span id="chart-change" class="text-2xl md:text-3xl text-emerald-400">+3.80%</span>
+                    </div>
+                  </div>
+                  <div id="range-controls" class="flex flex-wrap gap-2">
+                    <button data-range="1H" class="range-btn px-4 py-2 rounded-xl bg-[#24304d] text-[#9ca8c6] text-sm font-semibold transition-colors">1H</button>
+                    <button data-range="24H" class="range-btn px-4 py-2 rounded-xl bg-[#8f2dff] text-white text-sm font-semibold transition-colors">24H</button>
+                    <button data-range="7D" class="range-btn px-4 py-2 rounded-xl bg-[#24304d] text-[#9ca8c6] text-sm font-semibold transition-colors">7D</button>
+                    <button data-range="30D" class="range-btn px-4 py-2 rounded-xl bg-[#24304d] text-[#9ca8c6] text-sm font-semibold transition-colors">30D</button>
+                    <button data-range="1Y" class="range-btn px-4 py-2 rounded-xl bg-[#24304d] text-[#9ca8c6] text-sm font-semibold transition-colors">1Y</button>
+                  </div>
+                </div>
+                <div class="card">
+                  <div class="card-content h-[360px]">
+                    <div id="line-chart" class="h-full"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 xl:grid-cols-2 gap-9 w-full">
+                <div class="p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <div class="flex items-center gap-2 mb-4">
+                    <i class="fa fa-book-open text-purple-400 w-20 h-8"></i>
+                    <h2 class="text-lg text-white font-semibold mb-4">Order Book</h2>
+                  </div>
+                  <div>
+                    <div class="flex items-center gap-2 mb-4">
+                      <i class="fa fa-arrow-trend-down text-red-400"></i>
+                      <p class="text-sm text-gray-400 mb-2">Sell Orders</p>
+                    </div>
+                    <div class="space-y-1">
+                      <div class="grid grid-cols-3 gap-2 text-xs text-gray-500 mb-2">
+                        <div>Price (USD)</div>
+                        <div>Amount</div>
+                        <div class="text-right">Total</div>
+                      </div>
+                    </div>
+                    <div id="sellOrders" class="space-y-2 mb-6"></div>
+                  </div>
+                  <div class="flex items-center gap-2 mb-4">
+                    <i class="fa fa-arrow-trend-up text-green-400"></i>
+                    <p class="text-sm text-gray-400 mb-2">Buy Orders</p>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="grid grid-cols-3 gap-2 text-xs text-gray-500 mb-2">
+                      <div>Price (USD)</div>
+                      <div>Amount</div>
+                      <div class="text-right">Total</div>
+                    </div>
+                  </div>
+                  <div id="buyOrders" class="space-y-2"></div>
+                </div>
+
+                <div class="p-6 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100" data-aos-easing="ease-in-out">
+                  <div class="flex items-center gap-2 mb-4">
+                    <i class="fa fa-clock text-purple-400 w-20 h-7"></i>
+                    <h2 class="text-lg font-semibold mb-4 text-white">Recent Trades</h2>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="grid grid-cols-3 text-xs gap-2 text-gray-500 mb-2 pb-2 border-b border-white/10">
+                      <span>Price (USD)</span>
+                      <span>Amount</span>
+                      <span class="text-right">Time</span>
+                    </div>
+                  </div>
+                  <div id="recentTrades" class="space-y-2 max-h-[300px] overflow-y-auto pr-2"></div>
+                </div>
+              </div>
+            </div>
+
+            <aside
+              class="w-full lg:w-[360px] lg:self-start lg:sticky lg:top-24 shrink-0 p-6 rounded-3xl border border-[#2a355f] bg-gradient-to-b from-[#0b1734] to-[#07102a] shadow-[0_14px_40px_rgba(0,0,0,0.45)]"
+              data-aos="fade-up"
+              data-aos-duration="1000"
+              data-aos-delay="100"
+              data-aos-easing="ease-in-out"
+            >
+              <div class="grid grid-cols-2 gap-3 mb-3">
+                <button id="trade-buy-btn" class="trade-side-btn py-3 rounded-2xl bg-[#00b14f] text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+                  <i class="fa-solid fa-arrow-trend-up text-sm"></i>
+                  <span>Buy</span>
+                </button>
+                <button id="trade-sell-btn" class="trade-side-btn py-3 rounded-2xl bg-[#1a2444] text-[#9ba7c2] font-semibold flex items-center justify-center gap-2 transition-colors">
+                  <i class="fa-solid fa-arrow-trend-down text-sm"></i>
+                  <span>Sell</span>
+                </button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-3 mb-6">
+                <button id="order-market-btn" class="py-3 rounded-2xl bg-[#8627ff] text-white font-semibold flex items-center justify-center gap-2 transition-colors">
+                  <i class="fa-solid fa-bolt text-sm"></i>
+                  <span>Market</span>
+                </button>
+                <button id="order-limit-btn" class="py-3 rounded-2xl bg-[#1a2444] text-[#9ba7c2] font-semibold flex items-center justify-center gap-2 transition-colors">
+                  <i class="fa-regular fa-clock text-sm"></i>
+                  <span>Limit</span>
+                </button>
+              </div>
+
+              <div class="space-y-5">
+                <div id="limit-price-wrap" class="hidden">
+                  <label class="block text-lg text-[#9ba7c2] mb-2">Limit Price (USD)</label>
+                  <input
+                    id="limitPriceInput"
+                    type="number"
+                    step="0.01"
+                    placeholder="0.00"
+                    class="w-full rounded-2xl border border-[#2e3a61] bg-[#1a2444] px-4 py-4 text-[#d7deef] placeholder-[#7f8cab] outline-none"
+                  />
+                </div>
+                <div>
+                  <label id="amount-label" class="block text-lg text-[#9ba7c2] mb-2">Amount (BTC)</label>
+                  <input
+                    id="btcAmount"
+                    type="number"
+                    step="0.0001"
+                    placeholder="0.00"
+                    class="w-full rounded-2xl border border-[#2e3a61] bg-[#1a2444] px-4 py-4 text-[#d7deef] placeholder-[#7f8cab] outline-none"
+                  />
+                </div>
+
+                <div class="text-center text-[#6f7b9e] text-2xl">
+                  <i class="fa-solid fa-up-down"></i>
+                </div>
+
+                <div>
+                  <label class="block text-lg text-[#9ba7c2] mb-2">Total (USD)</label>
+                  <input
+                    id="usdTotal"
+                    type="text"
+                    placeholder="0.00"
+                    disabled
+                    class="w-full rounded-2xl border border-[#2e3a61] bg-[#1a2444] px-4 py-4 text-[#d7deef] placeholder-[#7f8cab]"
+                  />
+                </div>
+
+                <div class="grid grid-cols-4 gap-2">
+                  <button class="py-2 rounded-xl bg-[#1a2444] text-[#a7b2cc] text-base">25%</button>
+                  <button class="py-2 rounded-xl bg-[#1a2444] text-[#a7b2cc] text-base">50%</button>
+                  <button class="py-2 rounded-xl bg-[#1a2444] text-[#a7b2cc] text-base">75%</button>
+                  <button class="py-2 rounded-xl bg-[#1a2444] text-[#a7b2cc] text-base">100%</button>
+                </div>
+
+                <div class="pt-4 border-t border-[#2a3557] space-y-2 text-lg">
+                  <div class="flex justify-between">
+                    <span id="marketPriceLabel" class="text-[#96a2bf]">Market Price</span>
+                    <span id="marketPrice" class="text-white font-semibold">$65,000</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-[#96a2bf]">Fee (0.1%)</span>
+                    <span class="text-white font-semibold">$0.00</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-[#96a2bf]">Available Balance</span>
+                    <span class="text-white font-semibold">$10,000.00</span>
+                  </div>
+                </div>
+
+                <button id="buyBtn" class="w-full py-3 rounded-2xl bg-[#00b14f] text-white text-xl font-semibold hover:bg-[#00a349] transition-colors">
+                  Buy BTC
+                </button>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="marketsView" class="hidden relative w-full overflow-hidden bg-[#020617]">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-[#030e33] via-[#04153f] to-[#031032]"></div>
+      <div class="mx-auto max-w-7xl px-6 py-16">
+        <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/40 bg-orange-500/10 px-4 py-2 text-sm text-orange-300">
+          <i class="fa-solid fa-satellite-dish"></i>
+          <span>Live Market Data</span>
+        </div>
+
+        <h2 class="mt-10 text-5xl md:text-7xl text-[#ffb000]">Explore Markets</h2>
+        <p class="mt-5 max-w-4xl text-xl leading-relaxed text-[#9eb0cb]">
+          Discover trending cryptocurrencies, analyze market movements, and find your next investment opportunity with real-time data.
+        </p>
+
+        <div class="mt-10 flex flex-wrap gap-4">
+          <button id="marketsBrowseBtn" class="rounded-2xl bg-[#ff6a00] px-9 py-4 text-lg text-white shadow-[0_10px_28px_rgba(255,106,0,0.45)] transition-all hover:scale-[1.02] hover:bg-[#ff7d1f]">
+            Browse All Markets
+          </button>
+          <button id="marketsStartTradingBtn" class="rounded-2xl border border-white/10 bg-[#27314a] px-9 py-4 text-lg text-white transition-all hover:scale-[1.02] hover:bg-[#31405f]">
+            Start Trading
+          </button>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-7 transition-all hover:-translate-y-1 hover:border-white/20">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#ff6a00] text-xl text-white">
+              <i class="fa-solid fa-globe"></i>
+            </div>
+            <h3 class="mt-5 text-2xl text-white">Global Markets</h3>
+            <p class="mt-2 text-lg text-[#9aa9c4]">Access worldwide crypto markets</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-7 transition-all hover:-translate-y-1 hover:border-white/20">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#f59e0b] text-xl text-white">
+              <i class="fa-solid fa-wave-square"></i>
+            </div>
+            <h3 class="mt-5 text-2xl text-white">Live Updates</h3>
+            <p class="mt-2 text-lg text-[#9aa9c4]">Real-time price and volume data</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-7 transition-all hover:-translate-y-1 hover:border-white/20">
+            <div class="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-[#eab308] text-xl text-white">
+              <i class="fa-solid fa-chart-column"></i>
+            </div>
+            <h3 class="mt-5 text-2xl text-white">Market Analytics</h3>
+            <p class="mt-2 text-lg text-[#9aa9c4]">Deep insights and trends analysis</p>
+          </article>
+        </div>
+
+        <div class="mt-16 grid grid-cols-1 gap-4 md:grid-cols-3">
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-7 transition-all hover:-translate-y-1 hover:border-white/20">
+            <p class="text-lg text-[#96a3bf]">Total Market Cap</p>
+            <p class="mt-3 text-5xl text-white">$2.18T</p>
+            <p class="mt-2 text-2xl text-emerald-400">+2.4% (24h)</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-7 transition-all hover:-translate-y-1 hover:border-white/20">
+            <p class="text-lg text-[#96a3bf]">24h Volume</p>
+            <p class="mt-3 text-5xl text-white">$89.5B</p>
+            <p class="mt-2 text-2xl text-emerald-400">+12.8% (24h)</p>
+          </article>
+          <article class="rounded-3xl border border-white/10 bg-white/5 p-7 transition-all hover:-translate-y-1 hover:border-white/20">
+            <p class="text-lg text-[#96a3bf]">BTC Dominance</p>
+            <p class="mt-3 text-5xl text-white">58.3%</p>
+            <p class="mt-2 text-2xl text-red-400">-0.5% (24h)</p>
+          </article>
+        </div>
+
+        <div id="marketsAllTable" class="mt-8 rounded-3xl border border-white/10 bg-white/5 p-6 md:p-8">
+          <div class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <h3 class="text-4xl text-white">All Markets</h3>
+            <div class="flex w-full items-center gap-3 rounded-2xl border border-white/10 bg-[#27314a] px-4 py-3 text-[#8e9bb9] transition-all hover:border-white/20 hover:bg-[#303c57] md:w-[300px]">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" placeholder="Search crypto..." class="w-full bg-transparent text-base text-white placeholder-[#8e9bb9] outline-none" />
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full min-w-[900px] text-left">
+              <thead class="text-lg text-[#94a1bf]">
+                <tr class="border-b border-white/10">
+                  <th class="px-2 py-4 font-medium">#</th>
+                  <th class="px-2 py-4 font-medium">Name</th>
+                  <th class="px-2 py-4 font-medium">Price</th>
+                  <th class="px-2 py-4 font-medium">24h %</th>
+                  <th class="px-2 py-4 font-medium">Volume</th>
+                  <th class="px-2 py-4 font-medium">Market Cap</th>
+                  <th class="px-2 py-4 font-medium"></th>
+                </tr>
+              </thead>
+              <tbody class="text-xl text-white">
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">1</td><td class="px-2 py-5">BTC<br /><span class="text-base text-[#99a6c4]">Bitcoin</span></td><td class="px-2 py-5">$65,000</td><td class="px-2 py-5 text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+3.8%</td><td class="px-2 py-5 text-[#99a6c4]">$28.5B</td><td class="px-2 py-5 text-[#99a6c4]">$1.27T</td><td class="px-2 py-5 text-yellow-400"><i class="fa-solid fa-star"></i></td></tr>
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">2</td><td class="px-2 py-5">ETH<br /><span class="text-base text-[#99a6c4]">Ethereum</span></td><td class="px-2 py-5">$3,600</td><td class="px-2 py-5 text-red-400"><i class="fa-solid fa-arrow-trend-down mr-1"></i>-2.1%</td><td class="px-2 py-5 text-[#99a6c4]">$15.2B</td><td class="px-2 py-5 text-[#99a6c4]">$432B</td><td class="px-2 py-5 text-yellow-400"><i class="fa-solid fa-star"></i></td></tr>
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">3</td><td class="px-2 py-5">SOL<br /><span class="text-base text-[#99a6c4]">Solana</span></td><td class="px-2 py-5">$186</td><td class="px-2 py-5 text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+5.2%</td><td class="px-2 py-5 text-[#99a6c4]">$3.8B</td><td class="px-2 py-5 text-[#99a6c4]">$85B</td><td class="px-2 py-5 text-yellow-400"><i class="fa-solid fa-star"></i></td></tr>
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">4</td><td class="px-2 py-5">BNB<br /><span class="text-base text-[#99a6c4]">BNB</span></td><td class="px-2 py-5">$590</td><td class="px-2 py-5 text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+1.5%</td><td class="px-2 py-5 text-[#99a6c4]">$2.1B</td><td class="px-2 py-5 text-[#99a6c4]">$88B</td><td class="px-2 py-5 text-[#687799]"><i class="fa-regular fa-star"></i></td></tr>
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">5</td><td class="px-2 py-5">ADA<br /><span class="text-base text-[#99a6c4]">Cardano</span></td><td class="px-2 py-5">$0.8</td><td class="px-2 py-5 text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+1.5%</td><td class="px-2 py-5 text-[#99a6c4]">$1.2B</td><td class="px-2 py-5 text-[#99a6c4]">$28B</td><td class="px-2 py-5 text-[#687799]"><i class="fa-regular fa-star"></i></td></tr>
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">6</td><td class="px-2 py-5">AVAX<br /><span class="text-base text-[#99a6c4]">Avalanche</span></td><td class="px-2 py-5">$42</td><td class="px-2 py-5 text-red-400"><i class="fa-solid fa-arrow-trend-down mr-1"></i>-0.8%</td><td class="px-2 py-5 text-[#99a6c4]">$890M</td><td class="px-2 py-5 text-[#99a6c4]">$16B</td><td class="px-2 py-5 text-[#687799]"><i class="fa-regular fa-star"></i></td></tr>
+                <tr class="border-b border-white/8"><td class="px-2 py-5 text-[#99a6c4]">7</td><td class="px-2 py-5">DOT<br /><span class="text-base text-[#99a6c4]">Polkadot</span></td><td class="px-2 py-5">$9.2</td><td class="px-2 py-5 text-emerald-400"><i class="fa-solid fa-arrow-trend-up mr-1"></i>+2.3%</td><td class="px-2 py-5 text-[#99a6c4]">$650M</td><td class="px-2 py-5 text-[#99a6c4]">$12B</td><td class="px-2 py-5 text-[#687799]"><i class="fa-regular fa-star"></i></td></tr>
+                <tr><td class="px-2 py-5 text-[#99a6c4]">8</td><td class="px-2 py-5">MATIC<br /><span class="text-base text-[#99a6c4]">Polygon</span></td><td class="px-2 py-5">$1.15</td><td class="px-2 py-5 text-red-400"><i class="fa-solid fa-arrow-trend-down mr-1"></i>-1.2%</td><td class="px-2 py-5 text-[#99a6c4]">$580M</td><td class="px-2 py-5 text-[#99a6c4]">$11B</td><td class="px-2 py-5 text-[#687799]"><i class="fa-regular fa-star"></i></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="border-t border-white/10 bg-gradient-to-b from-[#030a23] to-[#04071a]">
+      <div class="mx-auto max-w-7xl px-4 py-12 md:px-6">
+        <div class="grid grid-cols-1 gap-8 md:grid-cols-5">
+          <div class="md:col-span-1">
+            <h4 class="text-3xl bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">say_flux</h4>
+            <p class="mt-3 max-w-xs text-sm text-[#8f98b1]">
+              The next generation cryptocurrency trading platform. Trade with confidence, powered by Web3.
+            </p>
+            <div class="mt-5 flex items-center gap-3">
+              <a href="#" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm text-[#8f98b1] transition-colors hover:text-white" aria-label="Twitter">
+                <i class="fa-brands fa-twitter"></i>
+              </a>
+              <a href="#" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm text-[#8f98b1] transition-colors hover:text-white" aria-label="GitHub">
+                <i class="fa-brands fa-github"></i>
+              </a>
+              <a href="#" class="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-sm text-[#8f98b1] transition-colors hover:text-white" aria-label="Telegram">
+                <i class="fa-brands fa-telegram"></i>
+              </a>
+            </div>
+          </div>
+          <div>
+            <h5 class="text-base text-white">Product</h5>
+            <ul class="mt-3 space-y-2 text-sm text-[#8f98b1]">
+              <li><a href="#" class="hover:text-white">Features</a></li>
+              <li><a href="#" class="hover:text-white">Trading</a></li>
+              <li><a href="#" class="hover:text-white">Portfolio</a></li>
+              <li><a href="#" class="hover:text-white">Markets</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-base text-white">Resources</h5>
+            <ul class="mt-3 space-y-2 text-sm text-[#8f98b1]">
+              <li><a href="#" class="hover:text-white">Documentation</a></li>
+              <li><a href="#" class="hover:text-white">API</a></li>
+              <li><a href="#" class="hover:text-white">Support</a></li>
+              <li><a href="#" class="hover:text-white">Status</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-base text-white">Company</h5>
+            <ul class="mt-3 space-y-2 text-sm text-[#8f98b1]">
+              <li><a href="#" class="hover:text-white">About</a></li>
+              <li><a href="#" class="hover:text-white">Blog</a></li>
+              <li><a href="#" class="hover:text-white">Careers</a></li>
+              <li><a href="#" class="hover:text-white">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h5 class="text-base text-white">Legal</h5>
+            <ul class="mt-3 space-y-2 text-sm text-[#8f98b1]">
+              <li><a href="#" class="hover:text-white">Privacy</a></li>
+              <li><a href="#" class="hover:text-white">Terms</a></li>
+              <li><a href="#" class="hover:text-white">Security</a></li>
+              <li><a href="#" class="hover:text-white">Compliance</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="mt-8 border-t border-white/10 pt-6">
+          <div class="flex flex-col gap-3 text-xs text-[#8f98b1] md:flex-row md:items-center md:justify-between">
+            <p>&copy; 2026 say_flux. All rights reserved.</p>
+            <div class="flex items-center gap-6">
+              <a href="#" class="hover:text-white">Cookie Settings</a>
+              <a href="#" class="bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">Sitemap</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <script>
+      AOS.init();
+    </script>
+    <div
+      id="signInModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4"
+    >
+      <div
+        class="relative w-full max-w-[460px] rounded-3xl border border-[#2a3557] bg-gradient-to-b from-[#0f1d44] to-[#0a1433] p-6 md:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+      >
+        <button
+          id="closeSignInModal"
+          class="absolute right-6 top-5 text-3xl leading-none text-[#8d98b8] hover:text-white"
+          aria-label="Close sign in modal"
+        >
+          &times;
+        </button>
+        <h2 class="mb-6 text-2xl font-medium text-white">Sign In</h2>
+
+        <form id="signInForm" class="space-y-5" novalidate>
+          <div>
+            <label class="mb-2 block text-lg font-normal text-[#a8b3cf]">Email</label>
+            <div
+              class="flex items-center gap-3 rounded-2xl border border-[#35436a] bg-[#1d2948] px-4 py-3"
+            >
+              <i class="fa-regular fa-envelope text-sm text-[#8f9aba]"></i>
+              <input
+                id="signInEmail"
+                type="email"
+                placeholder="Enter your email"
+                class="w-full bg-transparent text-lg text-[#dce3f7] placeholder-[#7f8cab] outline-none"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label class="mb-2 block text-lg font-normal text-[#a8b3cf]">Password</label>
+            <div
+              class="flex items-center gap-3 rounded-2xl border border-[#35436a] bg-[#1d2948] px-4 py-3"
+            >
+              <i class="fa-solid fa-lock text-sm text-[#8f9aba]"></i>
+              <input
+                id="signInPassword"
+                type="password"
+                placeholder="Enter your password"
+                class="w-full bg-transparent text-lg text-[#dce3f7] placeholder-[#7f8cab] outline-none"
+              />
+            </div>
+          </div>
+          <p id="signInValidationMessage" class="hidden text-sm"></p>
+
+          <button
+            type="submit"
+            class="w-full rounded-2xl bg-gradient-to-r from-[#8f2dff] to-[#f10084] py-3 text-lg font-medium text-white"
+          >
+            Sign In
+          </button>
+        </form>
+
+        <p class="mt-7 text-center text-base text-[#a8b3cf]">
+          Don't have an account?
+          <button id="openCreateAccountModal" type="button" class="text-white hover:text-[#dcdff8]">
+            Create Account
+          </button>
+        </p>
+      </div>
+    </div>
+    <div
+      id="createAccountModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4"
+    >
+      <div
+        class="relative w-full max-w-[460px] rounded-3xl border border-[#2a3557] bg-gradient-to-b from-[#0f1d44] to-[#0a1433] p-6 md:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+      >
+        <button
+          id="closeCreateAccountModal"
+          class="absolute right-6 top-5 text-3xl leading-none text-[#8d98b8] hover:text-white"
+          aria-label="Close create account modal"
+        >
+          &times;
+        </button>
+        <h2 class="mb-6 text-2xl font-medium text-white">Create Account</h2>
+        <form id="createAccountForm" class="space-y-5" novalidate>
+          <div>
+            <label class="mb-2 block text-lg font-normal text-[#a8b3cf]">Name</label>
+            <div class="flex items-center gap-3 rounded-2xl border border-[#35436a] bg-[#1d2948] px-4 py-3">
+              <i class="fa-regular fa-user text-sm text-[#8f9aba]"></i>
+              <input id="createAccountName" type="text" placeholder="Enter your name" class="w-full bg-transparent text-lg text-[#dce3f7] placeholder-[#7f8cab] outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="mb-2 block text-lg font-normal text-[#a8b3cf]">Email</label>
+            <div class="flex items-center gap-3 rounded-2xl border border-[#35436a] bg-[#1d2948] px-4 py-3">
+              <i class="fa-regular fa-envelope text-sm text-[#8f9aba]"></i>
+              <input id="createAccountEmail" type="email" placeholder="Enter your email" class="w-full bg-transparent text-lg text-[#dce3f7] placeholder-[#7f8cab] outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="mb-2 block text-lg font-normal text-[#a8b3cf]">Password</label>
+            <div class="flex items-center gap-3 rounded-2xl border border-[#35436a] bg-[#1d2948] px-4 py-3">
+              <i class="fa-solid fa-lock text-sm text-[#8f9aba]"></i>
+              <input id="createAccountPassword" type="password" placeholder="Enter your password" class="w-full bg-transparent text-lg text-[#dce3f7] placeholder-[#7f8cab] outline-none" />
+            </div>
+          </div>
+          <p id="createAccountValidationMessage" class="hidden text-sm"></p>
+          <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-[#8f2dff] to-[#f10084] py-3 text-lg font-medium text-white">
+            Create Account
+          </button>
+        </form>
+        <p class="mt-7 text-center text-base text-[#a8b3cf]">
+          Already have an account?
+          <button id="openSignInFromCreate" type="button" class="text-white hover:text-[#dcdff8]">Sign In</button>
+        </p>
+      </div>
+    </div>
+    <div
+      id="walletModal"
+      class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 px-4"
+    >
+      <div
+        class="relative w-full max-w-[520px] rounded-3xl border border-[#2a3557] bg-gradient-to-b from-[#0f1d44] to-[#0a1433] p-6 md:p-8 shadow-[0_30px_80px_rgba(0,0,0,0.55)]"
+      >
+        <button
+          id="closeWalletModal"
+          class="absolute right-6 top-5 text-3xl leading-none text-[#8d98b8] hover:text-white"
+          aria-label="Close wallet modal"
+        >
+          &times;
+        </button>
+        <h2 class="mb-2 text-2xl font-medium text-white">Connect Wallet</h2>
+        <p class="mb-6 text-sm text-[#a8b3cf]">Choose your preferred wallet to connect to say_flux</p>
+
+        <div class="space-y-4">
+          <button
+            type="button"
+            data-wallet="Phantom"
+            class="wallet-option flex w-full items-center gap-4 rounded-2xl border border-[#35436a] bg-[#1d2948] px-5 py-4 text-left hover:bg-[#273558] transition-colors"
+          >
+            <span class="text-sm rounded-lg bg-[#2a3557] px-3 py-2 text-white">PH</span>
+            <span>
+              <span class="block text-lg text-white">Phantom</span>
+              <span class="block text-sm text-[#98a3c1]">Connect using Phantom wallet</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            data-wallet="MetaMask"
+            class="wallet-option flex w-full items-center gap-4 rounded-2xl border border-[#35436a] bg-[#1d2948] px-5 py-4 text-left hover:bg-[#273558] transition-colors"
+          >
+            <span class="text-sm rounded-lg bg-[#2a3557] px-3 py-2 text-white">MM</span>
+            <span>
+              <span class="block text-lg text-white">MetaMask</span>
+              <span class="block text-sm text-[#98a3c1]">Connect using MetaMask wallet</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            data-wallet="Coinbase Wallet"
+            class="wallet-option flex w-full items-center gap-4 rounded-2xl border border-[#35436a] bg-[#1d2948] px-5 py-4 text-left hover:bg-[#273558] transition-colors"
+          >
+            <span class="text-sm rounded-lg bg-[#2a3557] px-3 py-2 text-white">CB</span>
+            <span>
+              <span class="block text-lg text-white">Coinbase Wallet</span>
+              <span class="block text-sm text-[#98a3c1]">Connect using Coinbase wallet</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            data-wallet="WalletConnect"
+            class="wallet-option flex w-full items-center gap-4 rounded-2xl border border-[#35436a] bg-[#1d2948] px-5 py-4 text-left hover:bg-[#273558] transition-colors"
+          >
+            <span class="text-sm rounded-lg bg-[#2a3557] px-3 py-2 text-white">WC</span>
+            <span>
+              <span class="block text-lg text-white">WalletConnect</span>
+              <span class="block text-sm text-[#98a3c1]">Connect using WalletConnect</span>
+            </span>
+          </button>
+        </div>
+
+        <p id="walletStatusMessage" class="mt-5 hidden text-sm"></p>
+      </div>
+    </div>
+    <script src="./script.js"></script>
+    <script src="./buy.sell.js"></script>
+    <script>
+      const openSignInModalBtn = document.getElementById("openSignInModal");
+      const closeSignInModalBtn = document.getElementById("closeSignInModal");
+      const signInModal = document.getElementById("signInModal");
+      const signInForm = document.getElementById("signInForm");
+      const signInEmail = document.getElementById("signInEmail");
+      const signInPassword = document.getElementById("signInPassword");
+      const signInValidationMessage = document.getElementById("signInValidationMessage");
+      const openCreateAccountModalBtn = document.getElementById("openCreateAccountModal");
+      const createAccountModal = document.getElementById("createAccountModal");
+      const closeCreateAccountModalBtn = document.getElementById("closeCreateAccountModal");
+      const createAccountForm = document.getElementById("createAccountForm");
+      const createAccountName = document.getElementById("createAccountName");
+      const createAccountEmail = document.getElementById("createAccountEmail");
+      const createAccountPassword = document.getElementById("createAccountPassword");
+      const createAccountValidationMessage = document.getElementById("createAccountValidationMessage");
+      const openSignInFromCreateBtn = document.getElementById("openSignInFromCreate");
+      const openWalletModalBtn = document.getElementById("openWalletModal");
+      const closeWalletModalBtn = document.getElementById("closeWalletModal");
+      const walletModal = document.getElementById("walletModal");
+      const walletStatusMessage = document.getElementById("walletStatusMessage");
+      const walletOptionButtons = Array.from(document.querySelectorAll(".wallet-option"));
+      const walletPanel = document.getElementById("walletPanel");
+      const connectedWalletName = document.getElementById("connectedWalletName");
+      const connectedWalletAddress = document.getElementById("connectedWalletAddress");
+      const disconnectWalletBtn = document.getElementById("disconnectWalletBtn");
+      const startTradingBtn = document.getElementById("startTradingBtn");
+      const exploreMarketsBtn = document.getElementById("exploreMarketsBtn");
+      const marketsSection = document.getElementById("marketsSection");
+      const marketsBrowseBtn = document.getElementById("marketsBrowseBtn");
+      const marketsStartTradingBtn = document.getElementById("marketsStartTradingBtn");
+      const marketsAllTable = document.getElementById("marketsAllTable");
+      const homeView = document.getElementById("homeView");
+      const dashboardView = document.getElementById("dashboardView");
+      const portfolioView = document.getElementById("portfolioView");
+      const tradeView = document.getElementById("tradeView");
+      const marketsView = document.getElementById("marketsView");
+      const homeNavBtn = document.getElementById("nav-home");
+      const tradeNavBtn = document.getElementById("nav-trade");
+      const portfolioNavBtn = document.getElementById("nav-portfolio");
+      const marketsNavBtn = document.getElementById("nav-markets");
+      const homeGetStartedBtn = document.getElementById("homeGetStartedBtn");
+      const homeLearnMoreBtn = document.getElementById("homeLearnMoreBtn");
+      const homeStartNowBtn = document.getElementById("homeStartNowBtn");
+      const portfolioViewFullBtn = document.getElementById("portfolioViewFullBtn");
+      const portfolioStartTradingBtn = document.getElementById("portfolioStartTradingBtn");
+      const portfolioHoldingsCard = document.getElementById("portfolioHoldingsCard");
+      const dashboardTradeNowBtn = document.getElementById("dashboardTradeNowBtn");
+      const dashboardOpenMarketsBtn = document.getElementById("dashboardOpenMarketsBtn");
+      const dashboardPortfolioBtn = document.getElementById("dashboardPortfolioBtn");
+      const dashboardDepositBtn = document.getElementById("dashboardDepositBtn");
+      const dashboardWithdrawBtn = document.getElementById("dashboardWithdrawBtn");
+      const dashboardWelcomeText = document.getElementById("dashboardWelcomeText");
+
+      let connectedWallet = null;
+      let isSignedIn = false;
+
+      const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+      const truncateAddress = (address) => {
+        if (!address || address.length < 12) return address;
+        return `${address.slice(0, 6)}...${address.slice(-4)}`;
+      };
+      const setTextMessage = (element, message, isError) => {
+        if (!element) return;
+        element.textContent = message;
+        element.classList.remove("hidden", "text-emerald-400", "text-red-400");
+        element.classList.add(isError ? "text-red-400" : "text-emerald-400");
+      };
+      const showWalletPanel = () => walletPanel?.classList.remove("hidden");
+      const hideWalletPanel = () => walletPanel?.classList.add("hidden");
+      const syncWalletPanel = () => {
+        if (!connectedWallet) {
+          if (openWalletModalBtn) openWalletModalBtn.textContent = "Connect Wallet";
+          if (connectedWalletName) connectedWalletName.textContent = "-";
+          if (connectedWalletAddress) connectedWalletAddress.textContent = "-";
+          hideWalletPanel();
+          return;
+        }
+        if (openWalletModalBtn) {
+          openWalletModalBtn.textContent = truncateAddress(connectedWallet.address) || "Wallet Connected";
+        }
+        if (connectedWalletName) connectedWalletName.textContent = connectedWallet.name;
+        if (connectedWalletAddress) connectedWalletAddress.textContent = connectedWallet.address;
+      };
+
+      if (openSignInModalBtn && closeSignInModalBtn && signInModal) {
+        openSignInModalBtn.addEventListener("click", () => {
+          createAccountModal?.classList.add("hidden");
+          createAccountModal?.classList.remove("flex");
+          signInModal.classList.remove("hidden");
+          signInModal.classList.add("flex");
+          signInValidationMessage?.classList.add("hidden");
+        });
+
+        const closeModal = () => {
+          signInModal.classList.add("hidden");
+          signInModal.classList.remove("flex");
+        };
+
+        closeSignInModalBtn.addEventListener("click", closeModal);
+        signInModal.addEventListener("click", (event) => {
+          if (event.target === signInModal) closeModal();
+        });
+      }
+
+      if (openCreateAccountModalBtn && createAccountModal) {
+        openCreateAccountModalBtn.addEventListener("click", () => {
+          signInModal?.classList.add("hidden");
+          signInModal?.classList.remove("flex");
+          createAccountModal.classList.remove("hidden");
+          createAccountModal.classList.add("flex");
+          createAccountValidationMessage?.classList.add("hidden");
+        });
+      }
+
+      if (closeCreateAccountModalBtn && createAccountModal) {
+        const closeCreateModal = () => {
+          createAccountModal.classList.add("hidden");
+          createAccountModal.classList.remove("flex");
+        };
+        closeCreateAccountModalBtn.addEventListener("click", closeCreateModal);
+        createAccountModal.addEventListener("click", (event) => {
+          if (event.target === createAccountModal) closeCreateModal();
+        });
+      }
+
+      if (openSignInFromCreateBtn && createAccountModal && signInModal) {
+        openSignInFromCreateBtn.addEventListener("click", () => {
+          createAccountModal.classList.add("hidden");
+          createAccountModal.classList.remove("flex");
+          signInModal.classList.remove("hidden");
+          signInModal.classList.add("flex");
+        });
+      }
+
+      if (signInForm && signInEmail && signInPassword) {
+        signInForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const emailValue = signInEmail.value.trim();
+          const passwordValue = signInPassword.value.trim();
+
+          if (!emailValue || !passwordValue) {
+            setTextMessage(signInValidationMessage, "Email and password are required.", true);
+            return;
+          }
+
+          if (!isValidEmail(emailValue)) {
+            setTextMessage(signInValidationMessage, "Enter a valid email address.", true);
+            return;
+          }
+
+          if (passwordValue.length < 6) {
+            setTextMessage(signInValidationMessage, "Password must be at least 6 characters.", true);
+            return;
+          }
+
+          setTextMessage(signInValidationMessage, "Sign in successful.", false);
+          signInForm.reset();
+          setTimeout(() => {
+            signInModal?.classList.add("hidden");
+            signInModal?.classList.remove("flex");
+            if (dashboardWelcomeText) {
+              const displayName = emailValue.split("@")[0] || "Trader";
+              dashboardWelcomeText.textContent = `Welcome back, ${displayName}`;
+            }
+            isSignedIn = true;
+            showDashboardView();
+          }, 600);
+        });
+      }
+
+      const closeWalletModal = () => {
+        walletModal?.classList.add("hidden");
+        walletModal?.classList.remove("flex");
+      };
+
+      if (openWalletModalBtn && closeWalletModalBtn && walletModal) {
+        openWalletModalBtn.addEventListener("click", () => {
+          if (connectedWallet) {
+            walletPanel?.classList.toggle("hidden");
+            return;
+          }
+          walletModal.classList.remove("hidden");
+          walletModal.classList.add("flex");
+          walletStatusMessage?.classList.add("hidden");
+          hideWalletPanel();
+        });
+
+        closeWalletModalBtn.addEventListener("click", closeWalletModal);
+        walletModal.addEventListener("click", (event) => {
+          if (event.target === walletModal) closeWalletModal();
+        });
+      }
+
+      if (createAccountForm && createAccountName && createAccountEmail && createAccountPassword) {
+        createAccountForm.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          const nameValue = createAccountName.value.trim();
+          const emailValue = createAccountEmail.value.trim();
+          const passwordValue = createAccountPassword.value.trim();
+
+          if (!nameValue || !emailValue || !passwordValue) {
+            setTextMessage(createAccountValidationMessage, "Name, email and password are required.", true);
+            return;
+          }
+
+          if (!isValidEmail(emailValue)) {
+            setTextMessage(createAccountValidationMessage, "Enter a valid email address.", true);
+            return;
+          }
+
+          if (passwordValue.length < 6) {
+            setTextMessage(createAccountValidationMessage, "Password must be at least 6 characters.", true);
+            return;
+          }
+
+          setTextMessage(createAccountValidationMessage, "Account created successfully.", false);
+          createAccountForm.reset();
+          setTimeout(() => {
+            createAccountModal?.classList.add("hidden");
+            createAccountModal?.classList.remove("flex");
+            signInModal?.classList.remove("hidden");
+            signInModal?.classList.add("flex");
+          }, 600);
+        });
+      }
+
+      if (disconnectWalletBtn) {
+        disconnectWalletBtn.addEventListener("click", () => {
+          connectedWallet = null;
+          syncWalletPanel();
+        });
+      }
+
+      document.addEventListener("click", (event) => {
+        if (!walletPanel || !openWalletModalBtn) return;
+        const target = event.target;
+        if (!(target instanceof Element)) return;
+        if (walletPanel.contains(target) || openWalletModalBtn.contains(target)) return;
+        hideWalletPanel();
+      });
+
+      if (startTradingBtn && signInModal) {
+        startTradingBtn.addEventListener("click", () => {
+          signInModal.classList.remove("hidden");
+          signInModal.classList.add("flex");
+        });
+      }
+
+      if (exploreMarketsBtn && marketsView) {
+        exploreMarketsBtn.addEventListener("click", () => {
+          showMarketsView();
+        });
+      }
+
+      const setActiveNav = (activeNav) => {
+        [homeNavBtn, tradeNavBtn, portfolioNavBtn, marketsNavBtn].forEach((nav) => {
+          if (!nav) return;
+          const isActive = nav.id === activeNav;
+          nav.classList.toggle("text-white", isActive);
+          nav.classList.toggle("text-gray-400", !isActive);
+          if (nav.id === "nav-markets") {
+            nav.classList.toggle("bg-[#27314a]", isActive);
+            nav.classList.toggle("border", isActive);
+            nav.classList.toggle("border-white/10", isActive);
+            nav.classList.toggle("rounded-xl", isActive);
+            nav.classList.toggle("px-4", isActive);
+            nav.classList.toggle("py-2", isActive);
+          }
+        });
+      };
+
+      const showHomeView = () => {
+        homeView?.classList.remove("hidden");
+        dashboardView?.classList.add("hidden");
+        portfolioView?.classList.add("hidden");
+        tradeView?.classList.add("hidden");
+        marketsView?.classList.add("hidden");
+        setActiveNav("nav-home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const showDashboardView = () => {
+        homeView?.classList.add("hidden");
+        dashboardView?.classList.remove("hidden");
+        portfolioView?.classList.add("hidden");
+        tradeView?.classList.add("hidden");
+        marketsView?.classList.add("hidden");
+        setActiveNav("nav-home");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const showPortfolioView = () => {
+        homeView?.classList.add("hidden");
+        dashboardView?.classList.add("hidden");
+        portfolioView?.classList.remove("hidden");
+        tradeView?.classList.add("hidden");
+        marketsView?.classList.add("hidden");
+        setActiveNav("nav-portfolio");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      const showTradeView = (activeNav = "nav-trade") => {
+        homeView?.classList.add("hidden");
+        dashboardView?.classList.add("hidden");
+        portfolioView?.classList.add("hidden");
+        tradeView?.classList.remove("hidden");
+        marketsView?.classList.add("hidden");
+        setActiveNav(activeNav);
+        setTimeout(() => window.dispatchEvent(new Event("resize")), 80);
+      };
+
+      const showMarketsView = () => {
+        homeView?.classList.add("hidden");
+        dashboardView?.classList.add("hidden");
+        portfolioView?.classList.add("hidden");
+        tradeView?.classList.add("hidden");
+        marketsView?.classList.remove("hidden");
+        setActiveNav("nav-markets");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+
+      homeNavBtn?.addEventListener("click", () => {
+        if (isSignedIn) {
+          showDashboardView();
+          return;
+        }
+        showHomeView();
+      });
+      tradeNavBtn?.addEventListener("click", () => {
+        showTradeView("nav-trade");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+      portfolioNavBtn?.addEventListener("click", () => {
+        showPortfolioView();
+      });
+      marketsNavBtn?.addEventListener("click", () => {
+        showMarketsView();
+      });
+
+      homeGetStartedBtn?.addEventListener("click", () => {
+        showTradeView("nav-trade");
+        signInModal?.classList.remove("hidden");
+        signInModal?.classList.add("flex");
+      });
+
+      homeLearnMoreBtn?.addEventListener("click", () => {
+        showMarketsView();
+      });
+
+      homeStartNowBtn?.addEventListener("click", () => {
+        showTradeView("nav-trade");
+        signInModal?.classList.remove("hidden");
+        signInModal?.classList.add("flex");
+      });
+
+      marketsBrowseBtn?.addEventListener("click", () => {
+        marketsAllTable?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      marketsStartTradingBtn?.addEventListener("click", () => {
+        showTradeView("nav-trade");
+      });
+
+      portfolioViewFullBtn?.addEventListener("click", () => {
+        portfolioHoldingsCard?.scrollIntoView({ behavior: "smooth", block: "start" });
+      });
+
+      portfolioStartTradingBtn?.addEventListener("click", () => {
+        showTradeView("nav-trade");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+
+      dashboardTradeNowBtn?.addEventListener("click", () => {
+        showTradeView("nav-trade");
+      });
+
+      dashboardOpenMarketsBtn?.addEventListener("click", () => {
+        showMarketsView();
+      });
+
+      dashboardPortfolioBtn?.addEventListener("click", () => {
+        showPortfolioView();
+      });
+
+      dashboardDepositBtn?.addEventListener("click", () => {
+        setTextMessage(signInValidationMessage, "Deposit feature coming soon.", false);
+      });
+
+      dashboardWithdrawBtn?.addEventListener("click", () => {
+        setTextMessage(signInValidationMessage, "Withdraw feature coming soon.", false);
+git      });
+
+      const getInjectedEvmProviders = () => {
+        if (!window.ethereum) return [];
+        if (Array.isArray(window.ethereum.providers) && window.ethereum.providers.length > 0) {
+          return window.ethereum.providers;
+        }
+        return [window.ethereum];
+      };
+
+      const getProviderForWallet = (walletName) => {
+        const providers = getInjectedEvmProviders();
+        if (!providers.length) return null;
+
+        if (walletName === "MetaMask") {
+          return providers.find((provider) => provider?.isMetaMask) || null;
+        }
+
+        if (walletName === "Coinbase Wallet") {
+          return providers.find((provider) => provider?.isCoinbaseWallet) || null;
+        }
+
+        if (walletName === "WalletConnect") {
+          return (
+            providers.find((provider) => provider?.isWalletConnect || provider?.wc) ||
+            providers[0] ||
+            null
+          );
+        }
+
+        return providers[0] || null;
+      };
+
+      async function connectEvmWallet(walletName) {
+        const provider = getProviderForWallet(walletName);
+        if (!provider?.request) {
+          setTextMessage(walletStatusMessage, `${walletName} provider is not available in this browser.`, true);
+          return false;
+        }
+
+        const accounts = await provider.request({ method: "eth_requestAccounts" });
+        const firstAccount = Array.isArray(accounts) ? accounts[0] : "";
+        if (!firstAccount) {
+          setTextMessage(walletStatusMessage, `No account returned from ${walletName}.`, true);
+          return false;
+        }
+
+        connectedWallet = {
+          name: walletName,
+          address: firstAccount,
+        };
+        syncWalletPanel();
+        setTextMessage(walletStatusMessage, `${walletName} connected successfully.`, false);
+        closeWalletModal();
+        showWalletPanel();
+        return true;
+      }
+
+      async function connectSelectedWallet(walletName) {
+        try {
+          if (walletName === "Phantom") {
+            const phantomProvider = window.solana?.isPhantom
+              ? window.solana
+              : window.phantom?.solana?.isPhantom
+                ? window.phantom.solana
+                : null;
+            if (!phantomProvider?.connect) {
+              setTextMessage(walletStatusMessage, "Phantom wallet is not installed.", true);
+              return;
+            }
+            const response = await phantomProvider.connect();
+            const account = response?.publicKey?.toString();
+            connectedWallet = {
+              name: walletName,
+              address: account || "",
+            };
+            syncWalletPanel();
+            setTextMessage(walletStatusMessage, "Phantom connected successfully.", false);
+            closeWalletModal();
+            showWalletPanel();
+            return;
+          }
+
+          if (walletName === "MetaMask") {
+            const connected = await connectEvmWallet("MetaMask");
+            if (!connected && getInjectedEvmProviders().length > 0) {
+              await connectEvmWallet("Wallet");
+            }
+            return;
+          }
+
+          if (walletName === "Coinbase Wallet") {
+            const connected = await connectEvmWallet("Coinbase Wallet");
+            if (!connected && getInjectedEvmProviders().length > 0) {
+              await connectEvmWallet("Wallet");
+            }
+            return;
+          }
+
+          if (walletName === "WalletConnect") {
+            const connected = await connectEvmWallet("WalletConnect");
+            if (!connected && getInjectedEvmProviders().length > 0) {
+              await connectEvmWallet("Wallet");
+            }
+            return;
+          }
+
+          setTextMessage(walletStatusMessage, `${walletName} is not supported yet.`, true);
+        } catch (error) {
+          const message = error?.message || `Unable to connect ${walletName}.`;
+          setTextMessage(walletStatusMessage, message, true);
+        }
+      }
+
+      walletOptionButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          const walletName = button.dataset.wallet || "";
+          if (!walletName) return;
+          connectSelectedWallet(walletName);
+        });
+      });
+      showHomeView();
+      syncWalletPanel();
+    </script>
+  </body>
+</html>
+
+
